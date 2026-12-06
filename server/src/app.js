@@ -48,7 +48,16 @@ app.use("/api", async (req, res, next) => {
 
     await connectDB();
     next();
-  } catch {
+  } catch (error) {
+    console.error("[TaskFlow] API initialization failed", {
+      errorName: error.name,
+      errorCode: error.code ?? null,
+      mongoConfigured: Boolean(process.env.MONGODB_URI),
+      jwtConfigured: Boolean(process.env.JWT_SECRET),
+      jwtLength: Buffer.byteLength(process.env.JWT_SECRET || "", "utf8"),
+      clientConfigured: Boolean(process.env.CLIENT_URL),
+    });
+
     return res.status(503).json({
       success: false,
       message: "Service temporarily unavailable",
