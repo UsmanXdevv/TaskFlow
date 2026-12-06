@@ -4,6 +4,7 @@ import cors from "cors";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import mongoose from "mongoose";
+import connectDB from "./config/db.js";
 
 import authRoutes from "./routes/authRoutes.js";
 import taskRoutes from "./routes/taskRoutes.js";
@@ -32,6 +33,28 @@ app.use(
 
 // Request body parser
 app.use(express.json({ limit: "10kb" }));
+
+
+// Serverless database initialization
+app.use("/api", async (req, res, next) => {
+  try {
+    if (
+      !process.env.JWT_SECRET ||
+      Buffer.byteLength(process.env.JWT_SECRET, "utf8") < 32 ||
+      !process.env.CLIENT_URL
+    ) {
+      throw new Error("Invalid server configuration");
+    }
+
+    await connectDB();
+    next();
+  } catch {
+    return res.status(503).json({
+      success: false,
+      message: "Service temporarily unavailable",
+    });
+  }
+});
 
 // Health and readiness endpoint
 app.get("/api/v1/health", (req, res) => {
