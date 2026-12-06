@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+/* ========================================
+   TASKFLOW DESIGN SYSTEM
+   Palette: White → Light Gray → Medium Gray → Dark Gray → Dark Teal
+   Neat • Clean • Professional
+======================================== */
+
+@theme {
+  /* Primary brand colors (dark teal family) */
+  --color-brand: #203232;        /* Dark teal — headings, primary buttons */
+  --color-brand-light: #586666;  /* Dark gray — hover, secondary accents */
+  --color-brand-dark: #203232;   /* Darkest tone — footer, active states */
+
+  /* Surfaces & background (light family) */
+  --color-background: #ffffff;       /* White — main background */
+  --color-surface: #c8cccc;          /* Light gray — cards, borders */
+  --color-surface-light: #f5f7f7;    /* Subtle off-white — alt sections */
+
+  /* Text & muted tones */
+  --color-muted: #909999;        /* Medium gray — secondary text, icons */
+
+  --font-sans: "Inter", sans-serif;
+}
+
+/* ========================================
+   GLOBAL STYLES
+======================================== */
+
+:root {
+  font-family: Inter, sans-serif;
+  color: #203232;          /* Dark teal — primary text */
+  background: #ffffff;     /* White — main background */
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #ffffff;
+  color: #203232;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: #203232;
+  color: #ffffff;
+}
+
+/* Scrollbar */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c8cccc transparent;
+}
+
+/* Accessibility: reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
